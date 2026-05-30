@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-box-sizing: border-box; }
+        body {
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            position: relative;
+        }
+        .quiz-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(229, 62, 98, 0.15);
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+        }
+        h1 { color: #d63384; font-size: 2rem; margin-bottom: 15px; }
+        p { color: #6c757d; font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px; }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+        button {
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        #yesBtn { background-color: #4caf50; color: white; }
+        #noBtn { background-color: #dc3545; color: white; position: absolute; left: 55%; }
+        
+        /* Hearts Animation */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            animation: fall linear forwards;
+            z-index: 1;
+        }
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container" id="quizBox">
+        <h1>I am so sorry... 🥺</h1>
+        <p>I hate that I upset you, and I want to make things right. You mean the world to me. Will you please forgive me?</p>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="handleYes()">Yes</button>
+            <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // Centers the No button correctly on load
+        window.onload = () => {
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.left = 'calc(50% + 10px)';
+        };
+
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Restrict movement within viewable screen boundaries
+            const padding = 100;
+            const maxX = window.innerWidth - padding;
+            const maxY = window.innerHeight - padding;
+            
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function handleYes() {
+            // Replaces the card content with a success message
+            document.getElementById('quizBox').innerHTML = `
+                <h1>Yay! Thank you! 🥰</h1>
+                <p>I promise to make it up to you and be better. I love you! ❤️</p>
+            `;
+            // Starts the heart shower
+            setInterval(createHeart, 150);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-5vh';
+            heart.style.duration = Math.random() * 2 + 3 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
